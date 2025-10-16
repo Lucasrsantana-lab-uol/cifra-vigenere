@@ -1,15 +1,11 @@
-# Cifra de Substituição estilo Vigenère com alfabeto personalizado
 
-# Alfabeto permitido (na ordem exata pedida na atividade)
 alfabeto = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789áéíóúâêôã ,;._#*\"-+"
 
-# Verifica se a mensagem só tem caracteres válidos
 def validar_texto(texto):
     for char in texto:
         if char not in alfabeto:
             raise ValueError(f"Caractere inválido encontrado: '{char}'")
 
-# Função para cifrar (criptografar)
 def cifrar(mensagem, chave):
     validar_texto(mensagem)
     validar_texto(chave)
@@ -22,7 +18,6 @@ def cifrar(mensagem, chave):
         resultado += alfabeto[novo_index]
     return resultado
 
-# Função para decifrar (descriptografar)
 def decifrar(mensagem_cifrada, chave):
     validar_texto(mensagem_cifrada)
     validar_texto(chave)
@@ -35,7 +30,6 @@ def decifrar(mensagem_cifrada, chave):
         resultado += alfabeto[novo_index]
     return resultado
 
-# Teste prático
 if __name__ == "__main__":
     mensagem = "Esta é a mensagem Cifrada"
     chave = "Segredo"
